@@ -1,0 +1,18 @@
+{
+    "EDOF": {
+        "TELE": {
+            "HEAD_INFO": {
+                "TRIGGER_GAIN_1": 100
+            },
+            "PROFILE_1": {
+                "EDOF_COC_SCALE": 2.8
+            }
+        },
+        "REAR_MAIN_1": {
+            "HEAD_INFO": {
+                "TRIGGER_GAIN_1": 100
+            },
+            "PROFILE_1": {}
+        }
+    }
+}

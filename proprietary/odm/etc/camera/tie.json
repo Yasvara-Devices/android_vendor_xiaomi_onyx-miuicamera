@@ -1,0 +1,50 @@
+{
+    "tie": {
+        "timeout_control": {
+            "enable": 1,
+            "timeout_ms": 5000
+        },
+        "module_configs":[
+            {
+                "name": "TEE",
+                "enable": 1,
+                "lib": "tie_tee",
+                "async_init": 0,
+                "invalid_bit" : 0,
+                "camera_mode_200M_support" : 1
+            },
+            {
+                "name": "TCE",
+                "enable": 1,
+                "lib": "tie_tce",
+                "invalid_bit" : 1,
+                "camera_mode_200M_support" : 0
+            },
+            {
+                "name": "THR",
+                "enable": 1,
+                "lib": "tie_thr",
+                "invalid_bit" : 2,
+                "camera_mode_200M_support" : 0
+            }
+        ],
+        "user_config":[
+            {
+                "name": "NR",
+                "path" : "/odm/etc/camera/ainr_tie.json"
+            },
+            {
+                "name": "SE",
+                "path" : "/odm/etc/camera/se_tie.json"
+            },
+            {
+                "name": "HDR",
+                "path" : "/odm/etc/camera/hdr_tie.json"
+            },
+            {
+                "name": "SR",
+                "path" : "/odm/etc/camera/sr_tie.json"
+            }
+        ]
+    }
+}

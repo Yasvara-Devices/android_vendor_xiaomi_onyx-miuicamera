@@ -1,0 +1,70 @@
+{
+    "version": "tie_v1.8.7_p2_20250113",
+    "supporting_module": {
+        "segmentation": {
+            "outputs":
+            [
+                {
+                    "name" :"human_parsing",
+                    "shape" : [3072,4096,1],
+                    "format" : 301
+                },
+                {
+                    "name" :"nature_segmentation",
+                    "shape" : [3072,4096,1],
+                    "format" : 301
+                },
+                {
+                    "name" :"LMSceneSegNew",
+                    "shape" : [768,768,1],
+                    "format" : 301
+                }
+            ]
+        }
+    },
+    "module": [
+        {
+            "name" : "TCE",
+            "index": 0,
+            "enable": 1,
+            "init": {
+                "version": "tce_v1.8.7_p2_20250113",
+                "input_format": 201,
+                "output_format": 201
+            },
+            "tunning": {
+                "ghi" : 0,
+                "jkl" : "1"
+            }
+        },
+        {
+            "name" : "THR",
+            "index": 1,
+            "enable": 1,
+            "init": {
+                "version": "thr_v1.8.7_p2_20250113",
+                "input_format": 201,
+                "output_format": 201
+            },
+            "tunning": {
+                "mno" : 0,
+                "pqr" : "1"
+            }
+        },
+        {
+            "name" : "TEE",
+            "index": 2,
+            "enable": 1,
+            "init": {
+                "version": "tee_v1.8.7_p2_20250113",
+                "input_format": 201,
+                "output_format": 201
+            },
+            "tunning": {
+                "abc" : 0,
+                "def" : "1"
+            }
+        }
+    ]
+}
+

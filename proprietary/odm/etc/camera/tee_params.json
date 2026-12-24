@@ -1,0 +1,3804 @@
+{
+    "version": "tee_v2.0.28_20261111",
+    "global": {
+        "processing_mode": "PARALLEL",
+        "output_8bit": true,
+        "add_noise": true,
+        "noise_seed": -1,
+        "bypass_classic": true,
+        "default_photo_zoom": {
+            "base_ratio": 3.2,
+            "tier_multipliers": [
+                1.5,
+                4.0
+            ]
+        },
+        "bypass_rules": [
+            {
+                "camera_modes": [
+                    "PORTRAIT",
+                    "FAST_SHOT"
+                ],
+                "enabled": true
+            },
+            {
+                "algo_types": [
+                    "SDSR"
+                ],
+                "enabled": true
+            },
+            {
+                "algo_types": [
+                    "HDSR"
+                ],
+                "has_face": true,
+                "enabled": true
+            },
+            {
+                "camera_modes": [
+                    "MODE_50M",
+                    "MODE_200M"
+                ],
+                "has_face": true,
+                "enabled": true
+            },
+            {
+                "camera_modes": [
+                    "NORMAL"
+                ],
+                "zoom_ranges": [
+                    {
+                        "min": -99,
+                        "max": 3.0
+                    },
+                    {
+                        "min": 120,
+                        "max": 9999
+                    }
+                ],
+                "enabled": true
+            },
+            {
+                "camera_modes": [
+                    "MODE_50M",
+                    "MODE_200M"
+                ],
+                "zoom_ranges": [
+                    {
+                        "min": 3.5,
+                        "max": 9999
+                    }
+                ],
+                "enabled": true
+            }
+        ]
+    },
+    "mee_defaults": {
+        "llf": {
+            "enabled": false,
+            "sigma": 0.05,
+            "fact": 0.5,
+            "n": 10
+        },
+        "iebpt": {
+            "enabled": true,
+            "radius": 3,
+            "sigma1": [
+                1.0,
+                2.0,
+                4.0
+            ],
+            "weights": [
+                3.5,
+                0.25,
+                0.25
+            ]
+        },
+        "fusion": {
+            "fill_back_enabled": true,
+            "block_blend_enabled": true,
+            "shot_noise": 4.08e-05,
+            "gauss_noise_variance": 5e-07,
+            "mask_thr": 1023.0,
+            "mask_thr1": 51.0,
+            "current_alpha": 0.05,
+            "current_fusion_weight": 0.5,
+            "std_denom": 0.16,
+            "diff_denom": 0.05
+        }
+    },
+    "semantic": {
+        "enabled": true,
+        "num_classes": 9,
+        "class_alphas": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "class_grad_strengths": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "min_grad_weight": 0.2,
+        "gradv39_alpha_high": 1.0,
+        "gradv39_alpha_low": 1.0,
+        "gradv39_beta_dilate": 1.0,
+        "gradv39_beta_erode": 1.0,
+        "gradv39_thres": 0.1
+    },
+    "tee_ext_param": {
+        "mee_fusion": [
+            {
+                "name": "default",
+                "fusion": {
+                    "fill_back_enabled": true,
+                    "block_blend_enabled": true,
+                    "shot_noise": 4.08e-05,
+                    "gauss_noise_variance": 5e-07,
+                    "mask_thr": 1023.0,
+                    "mask_thr1": 51.0,
+                    "current_alpha": 0.05,
+                    "current_fusion_weight": 0.5,
+                    "std_denom": 0.16,
+                    "diff_denom": 0.05
+                }
+            },
+            {
+                "name": "super_res",
+                "fusion": {
+                    "fill_back_enabled": true,
+                    "block_blend_enabled": true,
+                    "shot_noise": 4.08e-05,
+                    "gauss_noise_variance": 5e-07,
+                    "mask_thr": 1023.0,
+                    "mask_thr1": 51.0,
+                    "current_alpha": 0.025,
+                    "current_fusion_weight": 0.5,
+                    "std_denom": 0.16,
+                    "diff_denom": 0.05
+                }
+            }
+        ],
+        "portrait_option": {
+            "disable_mee": true
+        }
+    },
+    "resolution_detection": {
+        "thresholds": {
+            "12M": {
+                "max_pixels": 15000000
+            },
+            "25M": {
+                "min_pixels": 15000000,
+                "max_pixels": 30000000
+            },
+            "50M": {
+                "min_pixels": 30000000,
+                "max_pixels": 60000000
+            },
+            "200M": {
+                "min_pixels": 60000000
+            }
+        }
+    },
+    "default_models": [
+        {
+            "name": "force_on_default_1x",
+            "sr_scale": 1,
+            "model_path": "/odm/etc/camera/tee2.0_quad10x_sr.minn",
+            "model_key": "force-on-default-1x",
+            "patch_size": 528,
+            "overlap": 16
+        },
+        {
+            "name": "force_on_default_2x",
+            "sr_scale": 2,
+            "model_path": "/odm/etc/camera/net_g_50M_2x.minn",
+            "model_key": "force-on-default-2x",
+            "patch_size": 528,
+            "overlap": 16
+        },
+        {
+            "name": "force_on_default_4x",
+            "sr_scale": 4,
+            "model_path": "/odm/etc/camera/yuv4x_dxg1x_se.minn",
+            "model_key": "force-on-default-4x",
+            "patch_size": 528,
+            "overlap": 16
+        }
+    ],
+    "model_version": [
+        {
+            "name": "net_g_50M_2x.minn",
+            "version": "2026.0615"
+        },
+        {
+            "name": "net_g_200M_2x.minn",
+            "version": "2026.0615"
+        }
+    ],
+    "models": [
+        {
+            "name": "NORMAL_TELE_12M_NR_6x_17x_quad_12",
+            "camera_mode": [
+                1
+            ],
+            "sensor_type": [
+                3,
+                4,
+                1
+            ],
+            "sensor_mode": [
+                15,
+                4,
+                0,
+                9,
+                -999
+            ],
+            "algo_type": [
+                1
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 4.8,
+            "zoom_ratio_high": 12.8,
+            "zoom_tier": 2,
+            "resolution_pixels_low": 0,
+            "resolution_pixels_high": 15000000,
+            "model_path": "/odm/etc/camera/tee2.0_quad10x_sr.minn",
+            "model_key": "tee2.0-quad10x-SR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 1,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "mee_override": {
+                "llf": {
+                    "enabled": false
+                },
+                "iebpt": {
+                    "enabled": false
+                }
+            },
+            "semantic_override": {
+                "enabled": true,
+                "class_alphas": [
+                    3,
+                    3,
+                    0.5,
+                    0.3,
+                    3,
+                    3,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "gradv39_alpha_high": 0.4,
+                "gradv39_alpha_low": 0.4,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.1
+            },
+            "semantic_override_portrait": {
+                "class_alphas": [
+                    2,
+                    2,
+                    0.3,
+                    0,
+                    2,
+                    2,
+                    0.3,
+                    0.3,
+                    0.3
+                ],
+                "min_grad_weight": 0,
+                "gradv39_alpha_high": 0.4,
+                "gradv39_alpha_low": 0.4,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.1
+            }
+        },
+        {
+            "name": "NORMAL_TELE_12M_SR_6x_17x_quad_12",
+            "camera_mode": [
+                1
+            ],
+            "sensor_type": [
+                3,
+                4,
+                1
+            ],
+            "sensor_mode": [
+                15,
+                4,
+                0,
+                9,
+                -999
+            ],
+            "algo_type": [
+                7
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 4.8,
+            "zoom_ratio_high": 10.0,
+            "zoom_tier": 0,
+            "resolution_pixels_low": 0,
+            "resolution_pixels_high": 15000000,
+            "model_path": "/odm/etc/camera/tee2.0_quad10x_sr.minn",
+            "model_key": "tee2.0-quad10x-SR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 1,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "mee_override": {
+                "llf": {
+                    "enabled": false
+                },
+                "iebpt": {
+                    "enabled": false
+                }
+            },
+            "semantic_override": {
+                "enabled": true,
+                "class_alphas": [
+                    1,
+                    1,
+                    0.5,
+                    0.3,
+                    1,
+                    1,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "gradv39_alpha_high": 0.7,
+                "gradv39_alpha_low": 0.7,
+                "gradv39_beta_dilate": 0.7,
+                "gradv39_beta_erode": 0.7,
+                "gradv39_thres": 0.1
+            },
+            "semantic_override_portrait": {
+                "class_alphas": [
+                    0.5,
+                    0.5,
+                    0.3,
+                    0,
+                    0.5,
+                    0.5,
+                    0.3,
+                    0.3,
+                    0.3
+                ],
+                "min_grad_weight": 0,
+                "gradv39_alpha_high": 0.7,
+                "gradv39_alpha_low": 0.7,
+                "gradv39_beta_dilate": 0.7,
+                "gradv39_beta_erode": 0.7,
+                "gradv39_thres": 0.1
+            }
+        },
+        {
+            "name": "NORMAL_TELE_12M_SR_NR_3x_6x_binning_1",
+            "camera_mode": [
+                1
+            ],
+            "sensor_type": [
+                3,
+                4,
+                1
+            ],
+            "sensor_mode": [
+                0,
+                -999
+            ],
+            "algo_type": [
+                1
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 3.2,
+            "zoom_ratio_high": 4.8,
+            "zoom_tier": 1,
+            "resolution_pixels_low": 0,
+            "resolution_pixels_high": 15000000,
+            "model_path": "/odm/etc/camera/tee2.0_binning4x_sr.minn",
+            "model_key": "tee2.0-binning4x-SR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 1,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "class_alphas": [
+                    2.5,
+                    2.5,
+                    0.5,
+                    0.3,
+                    0.7,
+                    0.7,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "min_grad_weight": 0,
+                "gradv39_alpha_high": 0.4,
+                "gradv39_alpha_low": 0.4,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.1
+            },
+            "semantic_override_portrait": {
+                "class_alphas": [
+                    2.5,
+                    2.5,
+                    0.5,
+                    0,
+                    0.7,
+                    0.7,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "min_grad_weight": 0,
+                "gradv39_alpha_high": 0.4,
+                "gradv39_alpha_low": 0.4,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.1
+            },
+            "mee_override": {
+                "fusion": {
+                    "current_alpha": 0.1
+                }
+            }
+        },
+        {
+            "name": "NORMAL_TELE_12M_SR_NR_17x_plus_binning_22",
+            "camera_mode": [
+                1
+            ],
+            "sensor_type": [
+                3,
+                4,
+                1
+            ],
+            "sensor_mode": [
+                0,
+                -999
+            ],
+            "algo_type": [
+                1,
+                7
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 12.8,
+            "zoom_ratio_high": 9999.0,
+            "zoom_tier": 3,
+            "resolution_pixels_low": 0,
+            "resolution_pixels_high": 15000000,
+            "model_path": "/odm/etc/camera/tee2.0_binning20x_sr.minn",
+            "model_key": "tee2.0-binning20x-SR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 1,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "class_alphas": [
+                    1,
+                    1,
+                    0.5,
+                    0.3,
+                    1,
+                    1,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "gradv39_alpha_high": 0.7,
+                "gradv39_alpha_low": 0.7,
+                "gradv39_beta_dilate": 0.7,
+                "gradv39_beta_erode": 0.7,
+                "gradv39_thres": 0.1
+            },
+            "semantic_override_portrait": {
+                "class_alphas": [
+                    0.7,
+                    0.7,
+                    0.5,
+                    0,
+                    0.7,
+                    0.7,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "min_grad_weight": 0,
+                "gradv39_alpha_high": 0.7,
+                "gradv39_alpha_low": 0.7,
+                "gradv39_beta_dilate": 0.7,
+                "gradv39_beta_erode": 0.7,
+                "gradv39_thres": 0.1
+            },
+            "mee_override": {
+                "llf": {
+                    "enabled": false
+                },
+                "iebpt": {
+                    "enabled": false
+                }
+            }
+        },
+        {
+            "name": "NORMAL_TELE_12M_SR_NR_17x_plus_quad_23",
+            "camera_mode": [
+                1
+            ],
+            "sensor_type": [
+                3,
+                4,
+                1
+            ],
+            "sensor_mode": [
+                15,
+                9,
+                -999
+            ],
+            "algo_type": [
+                7
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 10.0,
+            "zoom_ratio_high": 9999.0,
+            "zoom_tier": 0,
+            "resolution_pixels_low": 0,
+            "resolution_pixels_high": 15000000,
+            "model_path": "/odm/etc/camera/tee2.0_quad10x_sr.minn",
+            "model_key": "tee2.0-quad10x-SR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 1,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "mee_override": {
+                "llf": {
+                    "enabled": false
+                },
+                "iebpt": {
+                    "enabled": false
+                }
+            },
+            "semantic_override": {
+                "enabled": true,
+                "class_alphas": [
+                    1.2,
+                    1.2,
+                    0.5,
+                    0.3,
+                    1.2,
+                    1.2,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "gradv39_alpha_high": 0.4,
+                "gradv39_alpha_low": 0.4,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.1
+            },
+            "semantic_override_portrait": {
+                "class_alphas": [
+                    1,
+                    1,
+                    0.3,
+                    0,
+                    1,
+                    1,
+                    0.3,
+                    0.3,
+                    0.3
+                ],
+                "min_grad_weight": 0,
+                "gradv39_alpha_high": 0.4,
+                "gradv39_alpha_low": 0.4,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.1
+            }
+        },
+        {
+            "name": "NORMAL_TELE_12M_HDR_3x_6x_binning_2",
+            "camera_mode": [
+                1
+            ],
+            "sensor_type": [
+                3,
+                4,
+                1
+            ],
+            "sensor_mode": [
+                0,
+                10,
+                -999
+            ],
+            "algo_type": [
+                3
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 3.2,
+            "zoom_ratio_high": 4.8,
+            "zoom_tier": 1,
+            "resolution_pixels_low": 0,
+            "resolution_pixels_high": 15000000,
+            "model_path": "/odm/etc/camera/tee2.0_binning4x_hdsr.minn",
+            "model_key": "tee2.0-binning4x-HDSR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 1,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "class_alphas": [
+                    1,
+                    1,
+                    0.5,
+                    0.3,
+                    2,
+                    2,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "gradv39_alpha_high": 0.4,
+                "gradv39_alpha_low": 0.4,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.1
+            },
+            "semantic_override_portrait": {
+                "class_alphas": [
+                    1,
+                    1,
+                    0.5,
+                    0,
+                    2,
+                    2,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "min_grad_weight": 0,
+                "gradv39_alpha_high": 0.4,
+                "gradv39_alpha_low": 0.4,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.1
+            }
+        },
+        {
+            "name": "NORMAL_TELE_12M_HDR_6x_17x_binning_14",
+            "camera_mode": [
+                1
+            ],
+            "sensor_type": [
+                3,
+                4,
+                1
+            ],
+            "sensor_mode": [
+                0,
+                10,
+                -999
+            ],
+            "algo_type": [
+                3
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 4.8,
+            "zoom_ratio_high": 12.8,
+            "zoom_tier": 2,
+            "resolution_pixels_low": 0,
+            "resolution_pixels_high": 15000000,
+            "model_path": "/odm/etc/camera/tee2.0_quad10x_hdsr.minn",
+            "model_key": "tee2.0-quad10x-HDSR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 1,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "class_alphas": [
+                    1,
+                    1,
+                    0.5,
+                    0.3,
+                    1,
+                    1,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "gradv39_alpha_high": 0.4,
+                "gradv39_alpha_low": 0.4,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.1
+            },
+            "semantic_override_portrait": {
+                "class_alphas": [
+                    0.7,
+                    0.7,
+                    0.5,
+                    2,
+                    0.7,
+                    0.7,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "gradv39_alpha_high": 0.4,
+                "gradv39_alpha_low": 0.4,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.1
+            }
+        },
+        {
+            "name": "NORMAL_TELE_12M_HDSR_6x_17x_quad_14",
+            "camera_mode": [
+                1
+            ],
+            "sensor_type": [
+                3,
+                4,
+                1
+            ],
+            "sensor_mode": [
+                15,
+                4,
+                9,
+                -999
+            ],
+            "algo_type": [
+                8
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 4.8,
+            "zoom_ratio_high": 12.8,
+            "zoom_tier": 2,
+            "resolution_pixels_low": 0,
+            "resolution_pixels_high": 15000000,
+            "model_path": "/odm/etc/camera/tee2.0_quad10x_hdsr.minn",
+            "model_key": "tee2.0-quad10x-HDSR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 1,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "class_alphas": [
+                    1,
+                    1,
+                    0.5,
+                    0.3,
+                    1,
+                    1,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "gradv39_alpha_high": 0.4,
+                "gradv39_alpha_low": 0.4,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.1
+            },
+            "semantic_override_portrait": {
+                "class_alphas": [
+                    0.7,
+                    0.7,
+                    0.5,
+                    0.3,
+                    0.7,
+                    0.7,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "gradv39_alpha_high": 0.4,
+                "gradv39_alpha_low": 0.4,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.1
+            }
+        },
+        {
+            "name": "NORMAL_TELE_12M_HDR_17x_plus_binning_26",
+            "camera_mode": [
+                1
+            ],
+            "sensor_type": [
+                3,
+                4,
+                1
+            ],
+            "sensor_mode": [
+                0,
+                10,
+                -999
+            ],
+            "algo_type": [
+                3
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 12.8,
+            "zoom_ratio_high": 9999.0,
+            "zoom_tier": 3,
+            "resolution_pixels_low": 0,
+            "resolution_pixels_high": 15000000,
+            "model_path": "/odm/etc/camera/tee2.0_binning20x_hdsr.minn",
+            "model_key": "tee2.0-binning20x-HDSR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 1,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "class_alphas": [
+                    1,
+                    1,
+                    0.5,
+                    0.3,
+                    1,
+                    1,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "gradv39_alpha_high": 0.7,
+                "gradv39_alpha_low": 0.7,
+                "gradv39_beta_dilate": 0.7,
+                "gradv39_beta_erode": 0.7,
+                "gradv39_thres": 0.1
+            },
+            "semantic_override_portrait": {
+                "class_alphas": [
+                    0.7,
+                    0.7,
+                    0.5,
+                    0.3,
+                    0.7,
+                    0.7,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "gradv39_alpha_high": 0.7,
+                "gradv39_alpha_low": 0.7,
+                "gradv39_beta_dilate": 0.7,
+                "gradv39_beta_erode": 0.7,
+                "gradv39_thres": 0.1
+            }
+        },
+        {
+            "name": "NORMAL_TELE_12M_HDSR_17x_plus_quad_26",
+            "camera_mode": [
+                1
+            ],
+            "sensor_type": [
+                3,
+                4,
+                1
+            ],
+            "sensor_mode": [
+                15,
+                9,
+                -999
+            ],
+            "algo_type": [
+                8
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 12.8,
+            "zoom_ratio_high": 9999.0,
+            "zoom_tier": 3,
+            "resolution_pixels_low": 0,
+            "resolution_pixels_high": 15000000,
+            "model_path": "/odm/etc/camera/tee2.0_quad10x_hdsr.minn",
+            "model_key": "tee2.0-quad10x-HDSR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 1,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "class_alphas": [
+                    1,
+                    1,
+                    0.5,
+                    0.3,
+                    1,
+                    1,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "gradv39_alpha_high": 0.7,
+                "gradv39_alpha_low": 0.7,
+                "gradv39_beta_dilate": 0.7,
+                "gradv39_beta_erode": 0.7,
+                "gradv39_thres": 0.1
+            },
+            "semantic_override_portrait": {
+                "class_alphas": [
+                    0.7,
+                    0.7,
+                    0.5,
+                    0.3,
+                    0.7,
+                    0.7,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "gradv39_alpha_high": 0.7,
+                "gradv39_alpha_low": 0.7,
+                "gradv39_beta_dilate": 0.7,
+                "gradv39_beta_erode": 0.7,
+                "gradv39_thres": 0.1
+            },
+            "ext_param": {
+                "model_bypass": {
+                    "bypass_sdsr_flag": true
+                }
+            }
+        },
+        {
+            "name": "NORMAL_TELE_12M_SE_3x_6x_dxg_binning_4",
+            "camera_mode": [
+                1
+            ],
+            "sensor_type": [
+                3,
+                4,
+                1
+            ],
+            "sensor_mode": [
+                2,
+                0,
+                10,
+                -999
+            ],
+            "algo_type": [
+                5
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 3.2,
+            "zoom_ratio_high": 4.8,
+            "zoom_tier": 1,
+            "resolution_pixels_low": 0,
+            "resolution_pixels_high": 15000000,
+            "model_path": "/odm/etc/camera/tee2.0_binning4x_se.minn",
+            "model_key": "tee2.0-binning4x-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 1,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "class_alphas": [
+                    1,
+                    1,
+                    0.5,
+                    0.3,
+                    1.2,
+                    1,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "gradv39_alpha_high": 0.1,
+                "gradv39_alpha_low": 0.3,
+                "gradv39_beta_dilate": 0.0,
+                "gradv39_beta_erode": 0.0,
+                "gradv39_thres": 0.1
+            },
+            "semantic_override_portrait": {
+                "class_alphas": [
+                    0.7,
+                    0.7,
+                    0.5,
+                    0.3,
+                    0.7,
+                    0.7,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "gradv39_alpha_high": 0.1,
+                "gradv39_alpha_low": 0.3,
+                "gradv39_beta_dilate": 0.0,
+                "gradv39_beta_erode": 0.0,
+                "gradv39_thres": 0.1
+            }
+        },
+        {
+            "name": "NORMAL_TELE_12M_SE_6x_17x_dxg_binning_17",
+            "camera_mode": [
+                1
+            ],
+            "sensor_type": [
+                3,
+                4,
+                1
+            ],
+            "sensor_mode": [
+                2,
+                4,
+                0,
+                10,
+                -999
+            ],
+            "algo_type": [
+                5
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 4.8,
+            "zoom_ratio_high": 12.8,
+            "zoom_tier": 2,
+            "resolution_pixels_low": 0,
+            "resolution_pixels_high": 15000000,
+            "model_path": "/odm/etc/camera/tee2.0_binning10x_se.minn",
+            "model_key": "tee2.0-binning10x-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 1,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "class_alphas": [
+                    1,
+                    1,
+                    0.5,
+                    0.3,
+                    1.2,
+                    1,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "gradv39_alpha_high": 0.1,
+                "gradv39_alpha_low": 0.3,
+                "gradv39_beta_dilate": 0.0,
+                "gradv39_beta_erode": 0.0,
+                "gradv39_thres": 0.1
+            },
+            "semantic_override_portrait": {
+                "class_alphas": [
+                    0.7,
+                    0.7,
+                    0.5,
+                    0.3,
+                    0.7,
+                    0.7,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "gradv39_alpha_high": 0.1,
+                "gradv39_alpha_low": 0.3,
+                "gradv39_beta_dilate": 0.0,
+                "gradv39_beta_erode": 0.0,
+                "gradv39_thres": 0.1
+            }
+        },
+        {
+            "name": "NORMAL_TELE_12M_SE_6x_17x_quad_19",
+            "camera_mode": [
+                1
+            ],
+            "sensor_type": [
+                3,
+                4,
+                1
+            ],
+            "sensor_mode": [
+                15,
+                4,
+                9,
+                -999
+            ],
+            "algo_type": [
+                5
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 4.8,
+            "zoom_ratio_high": 12.8,
+            "zoom_tier": 2,
+            "resolution_pixels_low": 0,
+            "resolution_pixels_high": 15000000,
+            "model_path": "/odm/etc/camera/tee2.0_quad10x_se.minn",
+            "model_key": "tee2.0-quad10x-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 1,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "class_alphas": [
+                    1,
+                    1,
+                    0.5,
+                    0.3,
+                    1.2,
+                    1,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "gradv39_alpha_high": 0.1,
+                "gradv39_alpha_low": 0.3,
+                "gradv39_beta_dilate": 0.0,
+                "gradv39_beta_erode": 0.0,
+                "gradv39_thres": 0.1
+            },
+            "semantic_override_portrait": {
+                "class_alphas": [
+                    0.7,
+                    0.7,
+                    0.5,
+                    0.0,
+                    0.7,
+                    0.7,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "min_grad_weight": 0,
+                "gradv39_alpha_high": 0.1,
+                "gradv39_alpha_low": 0.3,
+                "gradv39_beta_dilate": 0.0,
+                "gradv39_beta_erode": 0.0,
+                "gradv39_thres": 0.1
+            }
+        },
+        {
+            "name": "NORMAL_TELE_12M_SE_17x_plus_dxg_binning_33",
+            "camera_mode": [
+                1
+            ],
+            "sensor_type": [
+                3,
+                4,
+                1
+            ],
+            "sensor_mode": [
+                2,
+                0,
+                10,
+                -999
+            ],
+            "algo_type": [
+                5
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 12.8,
+            "zoom_ratio_high": 20.0,
+            "zoom_tier": 0,
+            "resolution_pixels_low": 0,
+            "resolution_pixels_high": 15000000,
+            "model_path": "/odm/etc/camera/tee2.0_binning10x_se.minn",
+            "model_key": "tee2.0-binning10x-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 1,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "class_alphas": [
+                    1,
+                    1,
+                    0.5,
+                    0.3,
+                    1.2,
+                    1,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "gradv39_alpha_high": 0.1,
+                "gradv39_alpha_low": 0.3,
+                "gradv39_beta_dilate": 0.0,
+                "gradv39_beta_erode": 0.0,
+                "gradv39_thres": 0.1
+            },
+            "semantic_override_portrait": {
+                "class_alphas": [
+                    0.7,
+                    0.7,
+                    0.5,
+                    0.3,
+                    0.7,
+                    0.7,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "gradv39_alpha_high": 0.1,
+                "gradv39_alpha_low": 0.3,
+                "gradv39_beta_dilate": 0.0,
+                "gradv39_beta_erode": 0.0,
+                "gradv39_thres": 0.1
+            }
+        },
+        {
+            "name": "NORMAL_TELE_12M_SE_20x_plus_quad_binning_36",
+            "camera_mode": [
+                1
+            ],
+            "sensor_type": [
+                3,
+                4,
+                1
+            ],
+            "sensor_mode": [
+                0,
+                2,
+                10,
+                9,
+                15,
+                -999
+            ],
+            "algo_type": [
+                5
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 20.0,
+            "zoom_ratio_high": 50.0,
+            "zoom_tier": 0,
+            "resolution_pixels_low": 0,
+            "resolution_pixels_high": 15000000,
+            "model_path": "/odm/etc/camera/tee2.0_binning10x_se.minn",
+            "model_key": "tee2.0-quad10x-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 1,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "class_alphas": [
+                    1,
+                    1,
+                    0.3,
+                    0.3,
+                    1.2,
+                    1,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "gradv39_alpha_high": 0.1,
+                "gradv39_alpha_low": 0.1,
+                "gradv39_beta_dilate": 0.0,
+                "gradv39_beta_erode": 0.0,
+                "gradv39_thres": 0.1,
+                "tee_flow_down_scale": 0.5
+            },
+            "semantic_override_portrait": {
+                "class_alphas": [
+                    1,
+                    1,
+                    0.5,
+                    0.3,
+                    1.2,
+                    1,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "gradv39_alpha_high": 0.1,
+                "gradv39_alpha_low": 0.1,
+                "gradv39_beta_dilate": 0.0,
+                "gradv39_beta_erode": 0.0,
+                "gradv39_thres": 0.1,
+                "tee_flow_down_scale": 0.5
+            },
+            "ext_param": {
+                "model_bypass": {
+                    "bypass_sdsr_flag": true
+                }
+            }
+        },
+        {
+            "name": "NORMAL_TELE_12M_SE_50x_plus_quad_binning_37",
+            "camera_mode": [
+                1
+            ],
+            "sensor_type": [
+                3,
+                4,
+                1
+            ],
+            "sensor_mode": [
+                0,
+                2,
+                10,
+                9,
+                15,
+                -999
+            ],
+            "algo_type": [
+                5
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 50.0,
+            "zoom_ratio_high": 9999.0,
+            "zoom_tier": 0,
+            "resolution_pixels_low": 0,
+            "resolution_pixels_high": 15000000,
+            "model_path": "/odm/etc/camera/tee2.0_binning10x_se.minn",
+            "model_key": "tee2.0-quad10x-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 1,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "class_alphas": [
+                    1,
+                    1,
+                    0.3,
+                    0.3,
+                    1.2,
+                    1,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "gradv39_alpha_high": 0.1,
+                "gradv39_alpha_low": 0.1,
+                "gradv39_beta_dilate": 0.0,
+                "gradv39_beta_erode": 0.0,
+                "gradv39_thres": 0.1,
+                "tee_flow_down_scale": 0.5
+            },
+            "semantic_override_portrait": {
+                "class_alphas": [
+                    1,
+                    1,
+                    0.5,
+                    0.3,
+                    1.2,
+                    1,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "gradv39_alpha_high": 0.1,
+                "gradv39_alpha_low": 0.1,
+                "gradv39_beta_dilate": 0.0,
+                "gradv39_beta_erode": 0.0,
+                "gradv39_thres": 0.1,
+                "tee_flow_down_scale": 0.5
+            }
+        },
+        {
+            "name": "NORMAL_TELE_12M_SE_17x_plus_quad_35",
+            "camera_mode": [
+                1
+            ],
+            "sensor_type": [
+                3,
+                4,
+                1
+            ],
+            "sensor_mode": [
+                15,
+                9,
+                -999
+            ],
+            "algo_type": [
+                5
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 12.8,
+            "zoom_ratio_high": 20.0,
+            "zoom_tier": 0,
+            "resolution_pixels_low": 0,
+            "resolution_pixels_high": 15000000,
+            "model_path": "/odm/etc/camera/tee2.0_quad10x_se.minn",
+            "model_key": "tee2.0-quad10x-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 1,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "class_alphas": [
+                    1,
+                    1,
+                    0.5,
+                    0.3,
+                    1.2,
+                    1,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "gradv39_alpha_high": 0.1,
+                "gradv39_alpha_low": 0.3,
+                "gradv39_beta_dilate": 0.0,
+                "gradv39_beta_erode": 0.0,
+                "gradv39_thres": 0.1
+            },
+            "semantic_override_portrait": {
+                "class_alphas": [
+                    0.7,
+                    0.7,
+                    0.5,
+                    0.3,
+                    0.7,
+                    0.7,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "gradv39_alpha_high": 0.1,
+                "gradv39_alpha_low": 0.3,
+                "gradv39_beta_dilate": 0.0,
+                "gradv39_beta_erode": 0.0,
+                "gradv39_thres": 0.1
+            }
+        },
+        {
+            "name": "NORMAL_TELE_25M_SE_binning_9",
+            "camera_mode": [
+                1
+            ],
+            "sensor_type": [
+                3,
+                4,
+                1
+            ],
+            "sensor_mode": [
+                0,
+                10,
+                -999
+            ],
+            "algo_type": [
+                5
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 3.2,
+            "zoom_ratio_high": 4.8,
+            "zoom_tier": 1,
+            "resolution_pixels_low": 15000000,
+            "resolution_pixels_high": 30000000,
+            "model_path": "/odm/etc/camera/tee2.0_25m_se.minn",
+            "model_key": "tee2.0-25M-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 1,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "class_alphas": [
+                    1.0,
+                    1.0,
+                    0.5,
+                    0.3,
+                    1.0,
+                    1.0,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "gradv39_alpha_high": 0.5,
+                "gradv39_alpha_low": 0.3,
+                "gradv39_beta_dilate": 0.3,
+                "gradv39_beta_erode": 0.3,
+                "gradv39_thres": 0.1
+            },
+            "semantic_override_portrait": {
+                "class_alphas": [
+                    0.7,
+                    0.7,
+                    0.5,
+                    0.3,
+                    0.7,
+                    0.7,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "gradv39_alpha_high": 0.5,
+                "gradv39_alpha_low": 0.3,
+                "gradv39_beta_dilate": 0.3,
+                "gradv39_beta_erode": 0.3,
+                "gradv39_thres": 0.1
+            }
+        },
+        {
+            "name": "NORMAL_TELE_25M_SE_QUAD_10",
+            "camera_mode": [
+                1
+            ],
+            "sensor_type": [
+                3,
+                4,
+                1
+            ],
+            "sensor_mode": [
+                4,
+                9,
+                -999
+            ],
+            "algo_type": [
+                5
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 4.8,
+            "zoom_ratio_high": 6.4,
+            "zoom_tier": 1,
+            "resolution_pixels_low": 15000000,
+            "resolution_pixels_high": 30000000,
+            "model_path": "/odm/etc/camera/tee2.0_quad10x_sr.minn",
+            "model_key": "tee2.0-25M-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 1,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "class_alphas": [
+                    1,
+                    1,
+                    0.5,
+                    0.3,
+                    1.2,
+                    1,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "gradv39_alpha_high": 0.1,
+                "gradv39_alpha_low": 0.3,
+                "gradv39_beta_dilate": 0.0,
+                "gradv39_beta_erode": 0.0,
+                "gradv39_thres": 0.1
+            },
+            "semantic_override_portrait": {
+                "class_alphas": [
+                    0.7,
+                    0.7,
+                    0.5,
+                    0.3,
+                    0.7,
+                    0.7,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "gradv39_alpha_high": 0.1,
+                "gradv39_alpha_low": 0.3,
+                "gradv39_beta_dilate": 0.0,
+                "gradv39_beta_erode": 0.0,
+                "gradv39_thres": 0.1
+            }
+        },
+        {
+            "name": "MODE_50M_WIDE_50M_SE_dxg_combine_55",
+            "camera_mode": [
+                16
+            ],
+            "sensor_type": [
+                1
+            ],
+            "sensor_mode": [
+                2
+            ],
+            "algo_type": [
+                5
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.9,
+            "zoom_ratio_high": 1.1,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 60000000,
+            "model_path": "/odm/etc/camera/net_g_50M_2x.minn",
+            "model_key": "yuv2x-DXG1X-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16
+        },
+        {
+            "name": "MODE_50M_WIDE_50M_SE_default_56",
+            "camera_mode": [
+                16
+            ],
+            "sensor_type": [
+                1
+            ],
+            "sensor_mode": [
+                -999
+            ],
+            "algo_type": [
+                5
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.9,
+            "zoom_ratio_high": 1.1,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 60000000,
+            "model_path": "/odm/etc/camera/net_g_50M_2x.minn",
+            "model_key": "yuv2x-DXG1X-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16
+        },
+        {
+            "name": "MODE_50M_WIDE_50M_NR_dxg_combine_51",
+            "camera_mode": [
+                16
+            ],
+            "sensor_type": [
+                1
+            ],
+            "sensor_mode": [
+                2
+            ],
+            "algo_type": [
+                1
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.9,
+            "zoom_ratio_high": 1.1,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 60000000,
+            "model_path": "/odm/etc/camera/net_g_50M_2x.minn",
+            "model_key": "yuv2x-DXG1X-NR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "mee_override": {
+                "llf": {
+                    "enabled": false
+                },
+                "iebpt": {
+                    "enabled": false
+                }
+            }
+        },
+        {
+            "name": "MODE_50M_WIDE_50M_NR_default_52",
+            "camera_mode": [
+                16
+            ],
+            "sensor_type": [
+                1
+            ],
+            "sensor_mode": [
+                -999
+            ],
+            "algo_type": [
+                1
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.9,
+            "zoom_ratio_high": 1.1,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 60000000,
+            "model_path": "/odm/etc/camera/net_g_50M_2x.minn",
+            "model_key": "yuv2x-DXG1X-NR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "mee_override": {
+                "llf": {
+                    "enabled": false
+                },
+                "iebpt": {
+                    "enabled": false
+                }
+            }
+        },
+        {
+            "name": "MODE_50M_WIDE_50M_HDR_dxg_combine_53",
+            "camera_mode": [
+                16
+            ],
+            "sensor_type": [
+                1
+            ],
+            "sensor_mode": [
+                2
+            ],
+            "algo_type": [
+                3
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.9,
+            "zoom_ratio_high": 1.1,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 60000000,
+            "model_path": "/odm/etc/camera/net_g_50M_2x.minn",
+            "model_key": "yuv2x-DXG1X-HDR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16
+        },
+        {
+            "name": "MODE_50M_WIDE_50M_HDR_default_54",
+            "camera_mode": [
+                16
+            ],
+            "sensor_type": [
+                1
+            ],
+            "sensor_mode": [
+                -999
+            ],
+            "algo_type": [
+                3
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.9,
+            "zoom_ratio_high": 1.1,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 60000000,
+            "model_path": "/odm/etc/camera/net_g_50M_2x.minn",
+            "model_key": "yuv2x-DXG1X-HDR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16
+        },
+        {
+            "name": "MODE_50M_WIDE_50M_ELL_dxg_combine_57",
+            "camera_mode": [
+                16
+            ],
+            "sensor_type": [
+                1
+            ],
+            "sensor_mode": [
+                2
+            ],
+            "algo_type": [
+                9
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.9,
+            "zoom_ratio_high": 1.1,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 60000000,
+            "model_path": "/odm/etc/camera/net_g_50M_2x.minn",
+            "model_key": "yuv2x-DXG1X-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16
+        },
+        {
+            "name": "MODE_50M_WIDE_50M_ELL_default_58",
+            "camera_mode": [
+                16
+            ],
+            "sensor_type": [
+                1
+            ],
+            "sensor_mode": [
+                -999
+            ],
+            "algo_type": [
+                9
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.9,
+            "zoom_ratio_high": 1.1,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 60000000,
+            "model_path": "/odm/etc/camera/net_g_50M_2x.minn",
+            "model_key": "yuv2x-DXG1X-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16
+        },
+        {
+            "name": "MODE_50M_ULTRA_WIDE_50M_SE_binning_47",
+            "camera_mode": [
+                16
+            ],
+            "sensor_type": [
+                2
+            ],
+            "sensor_mode": [
+                0
+            ],
+            "algo_type": [
+                5
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.5,
+            "zoom_ratio_high": 0.7,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 60000000,
+            "model_path": "/odm/etc/camera/net_g_50M_2x.minn",
+            "model_key": "yuv2x-binning0.6X-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16
+        },
+        {
+            "name": "MODE_50M_ULTRA_WIDE_50M_SE_default_48",
+            "camera_mode": [
+                16
+            ],
+            "sensor_type": [
+                2
+            ],
+            "sensor_mode": [
+                -999
+            ],
+            "algo_type": [
+                5
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.5,
+            "zoom_ratio_high": 0.7,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 60000000,
+            "model_path": "/odm/etc/camera/net_g_50M_2x.minn",
+            "model_key": "yuv2x-binning0.6X-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16
+        },
+        {
+            "name": "MODE_50M_ULTRA_WIDE_50M_NR_binning_43",
+            "camera_mode": [
+                16
+            ],
+            "sensor_type": [
+                2
+            ],
+            "sensor_mode": [
+                0
+            ],
+            "algo_type": [
+                1
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.5,
+            "zoom_ratio_high": 0.7,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 60000000,
+            "model_path": "/odm/etc/camera/net_g_50M_2x.minn",
+            "model_key": "yuv2x-binning0.6X-NR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "mee_override": {
+                "llf": {
+                    "enabled": false
+                },
+                "iebpt": {
+                    "enabled": false
+                }
+            }
+        },
+        {
+            "name": "MODE_50M_ULTRA_WIDE_50M_NR_default_44",
+            "camera_mode": [
+                16
+            ],
+            "sensor_type": [
+                2
+            ],
+            "sensor_mode": [
+                -999
+            ],
+            "algo_type": [
+                1
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.5,
+            "zoom_ratio_high": 0.7,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 60000000,
+            "model_path": "/odm/etc/camera/net_g_50M_2x.minn",
+            "model_key": "yuv2x-binning0.6X-NR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "mee_override": {
+                "llf": {
+                    "enabled": false
+                },
+                "iebpt": {
+                    "enabled": false
+                }
+            }
+        },
+        {
+            "name": "MODE_50M_ULTRA_WIDE_50M_HDR_binning_45",
+            "camera_mode": [
+                16
+            ],
+            "sensor_type": [
+                2
+            ],
+            "sensor_mode": [
+                0
+            ],
+            "algo_type": [
+                3
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.5,
+            "zoom_ratio_high": 0.7,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 60000000,
+            "model_path": "/odm/etc/camera/net_g_50M_2x.minn",
+            "model_key": "yuv2x-binning0.6X-HDR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16
+        },
+        {
+            "name": "MODE_50M_ULTRA_WIDE_50M_HDR_default_46",
+            "camera_mode": [
+                16
+            ],
+            "sensor_type": [
+                2
+            ],
+            "sensor_mode": [
+                -999
+            ],
+            "algo_type": [
+                3
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.5,
+            "zoom_ratio_high": 0.7,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 60000000,
+            "model_path": "/odm/etc/camera/net_g_50M_2x.minn",
+            "model_key": "yuv2x-binning0.6X-HDR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16
+        },
+        {
+            "name": "MODE_50M_ULTRA_WIDE_50M_ELL_binning_49",
+            "camera_mode": [
+                16
+            ],
+            "sensor_type": [
+                2
+            ],
+            "sensor_mode": [
+                0
+            ],
+            "algo_type": [
+                9
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.5,
+            "zoom_ratio_high": 0.7,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 60000000,
+            "model_path": "/odm/etc/camera/net_g_50M_2x.minn",
+            "model_key": "yuv2x-binning0.6X-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16
+        },
+        {
+            "name": "MODE_50M_ULTRA_WIDE_50M_ELL_default_50",
+            "camera_mode": [
+                16
+            ],
+            "sensor_type": [
+                2
+            ],
+            "sensor_mode": [
+                -999
+            ],
+            "algo_type": [
+                9
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.5,
+            "zoom_ratio_high": 0.7,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 60000000,
+            "model_path": "/odm/etc/camera/net_g_50M_2x.minn",
+            "model_key": "yuv2x-binning0.6X-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16
+        },
+        {
+            "name": "MODE_50M_TELE_50M_NR_binning_59",
+            "camera_mode": [
+                16
+            ],
+            "sensor_type": [
+                3,
+                4
+            ],
+            "sensor_mode": [
+                0
+            ],
+            "algo_type": [
+                1
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 3.0,
+            "zoom_ratio_high": 3.5,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 60000000,
+            "model_path": "/odm/etc/camera/net_g_50M_2x.minn",
+            "model_key": "yuv2x-binning3.2X-SR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "gradv39_alpha_high": 1.0,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 1.0,
+                "gradv39_beta_erode": 1.0,
+                "gradv39_thres": 0.1
+            },
+            "mee_override": {
+                "llf": {
+                    "enabled": false
+                },
+                "iebpt": {
+                    "enabled": false
+                }
+            }
+        },
+        {
+            "name": "MODE_50M_TELE_50M_NR_default_60",
+            "camera_mode": [
+                16
+            ],
+            "sensor_type": [
+                3,
+                4
+            ],
+            "sensor_mode": [
+                -999
+            ],
+            "algo_type": [
+                1
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 3.0,
+            "zoom_ratio_high": 3.5,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 60000000,
+            "model_path": "/odm/etc/camera/net_g_50M_2x.minn",
+            "model_key": "yuv2x-binning3.2X-SR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "gradv39_alpha_high": 1.0,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 1.0,
+                "gradv39_beta_erode": 1.0,
+                "gradv39_thres": 0.1
+            },
+            "mee_override": {
+                "llf": {
+                    "enabled": false
+                },
+                "iebpt": {
+                    "enabled": false
+                }
+            }
+        },
+        {
+            "name": "MODE_50M_TELE_50M_HDR_HDSR_binning_61",
+            "camera_mode": [
+                16
+            ],
+            "sensor_type": [
+                3,
+                4
+            ],
+            "sensor_mode": [
+                0
+            ],
+            "algo_type": [
+                3,
+                8
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 3.0,
+            "zoom_ratio_high": 3.5,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 60000000,
+            "model_path": "/odm/etc/camera/net_g_50M_2x.minn",
+            "model_key": "yuv2x-binning3.2X-HDSR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16
+        },
+        {
+            "name": "MODE_50M_TELE_50M_HDR_HDSR_default_62",
+            "camera_mode": [
+                16
+            ],
+            "sensor_type": [
+                3,
+                4
+            ],
+            "sensor_mode": [
+                -999
+            ],
+            "algo_type": [
+                3,
+                8
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 3.0,
+            "zoom_ratio_high": 3.5,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 60000000,
+            "model_path": "/odm/etc/camera/net_g_50M_2x.minn",
+            "model_key": "yuv2x-binning3.2X-HDSR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16
+        },
+        {
+            "name": "MODE_50M_TELE_50M_SE_binning_63",
+            "camera_mode": [
+                16
+            ],
+            "sensor_type": [
+                3,
+                4
+            ],
+            "sensor_mode": [
+                0
+            ],
+            "algo_type": [
+                5
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 3.0,
+            "zoom_ratio_high": 3.5,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 60000000,
+            "model_path": "/odm/etc/camera/net_g_50M_2x.minn",
+            "model_key": "yuv2x-binning3.2X-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16
+        },
+        {
+            "name": "MODE_50M_TELE_50M_SE_default_64",
+            "camera_mode": [
+                16
+            ],
+            "sensor_type": [
+                3,
+                4
+            ],
+            "sensor_mode": [
+                -999
+            ],
+            "algo_type": [
+                5
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 3.0,
+            "zoom_ratio_high": 3.5,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 60000000,
+            "model_path": "/odm/etc/camera/net_g_50M_2x.minn",
+            "model_key": "yuv2x-binning3.2X-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16
+        },
+        {
+            "name": "MODE_50M_TELE_50M_ELL_binning_65",
+            "camera_mode": [
+                16
+            ],
+            "sensor_type": [
+                3,
+                4
+            ],
+            "sensor_mode": [
+                0
+            ],
+            "algo_type": [
+                9
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 3.0,
+            "zoom_ratio_high": 3.5,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 60000000,
+            "model_path": "/odm/etc/camera/net_g_50M_2x.minn",
+            "model_key": "yuv2x-binning3.2X-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16
+        },
+        {
+            "name": "MODE_50M_TELE_50M_ELL_default_66",
+            "camera_mode": [
+                16
+            ],
+            "sensor_type": [
+                3,
+                4
+            ],
+            "sensor_mode": [
+                -999
+            ],
+            "algo_type": [
+                9
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 3.0,
+            "zoom_ratio_high": 3.5,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 60000000,
+            "model_path": "/odm/etc/camera/net_g_50M_2x.minn",
+            "model_key": "yuv2x-binning3.2X-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16
+        },
+        {
+            "name": "MODE_200M_WIDE_200M_SE_quad_73",
+            "camera_mode": [
+                18
+            ],
+            "sensor_type": [
+                1
+            ],
+            "sensor_mode": [
+                15,
+                4
+            ],
+            "algo_type": [
+                5
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.9,
+            "zoom_ratio_high": 1.1,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/net_g_200M_2x.minn",
+            "model_key": "yuv2x-quad1X-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.7,
+                "gradv39_alpha_high": 0.2,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.5
+            }
+        },
+        {
+            "name": "MODE_200M_WIDE_200M_SE_dxg_combine_74_2x",
+            "camera_mode": [
+                18
+            ],
+            "sensor_type": [
+                1
+            ],
+            "sensor_mode": [
+                2
+            ],
+            "algo_type": [
+                5
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.9,
+            "zoom_ratio_high": 1.1,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/net_g_200M_2x.minn",
+            "model_key": "yuv2x-DXG1X-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.7,
+                "gradv39_alpha_high": 0.2,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.5
+            }
+        },
+        {
+            "name": "MODE_200M_WIDE_200M_SE_default_75",
+            "camera_mode": [
+                18
+            ],
+            "sensor_type": [
+                1
+            ],
+            "sensor_mode": [
+                -999
+            ],
+            "algo_type": [
+                5
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.9,
+            "zoom_ratio_high": 1.1,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/net_g_200M_2x.minn",
+            "model_key": "yuv2x-quad1X-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.7,
+                "gradv39_alpha_high": 0.2,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.5
+            }
+        },
+        {
+            "name": "MODE_200M_WIDE_200M_SE_dxg_combine_74_4x",
+            "camera_mode": [
+                18
+            ],
+            "sensor_type": [
+                1
+            ],
+            "sensor_mode": [
+                2
+            ],
+            "algo_type": [
+                5
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.9,
+            "zoom_ratio_high": 1.1,
+            "resolution_pixels_low": 60000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/yuv4x_dxg1x_se.minn",
+            "model_key": "yuv4x-DXG1X-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 4,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.7,
+                "gradv39_alpha_high": 0.2,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.5
+            }
+        },
+        {
+            "name": "MODE_200M_WIDE_200M_SR_quad_67",
+            "camera_mode": [
+                18
+            ],
+            "sensor_type": [
+                1
+            ],
+            "sensor_mode": [
+                15,
+                4
+            ],
+            "algo_type": [
+                7
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.9,
+            "zoom_ratio_high": 1.1,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/net_g_200M_2x.minn",
+            "model_key": "yuv2x-quad1X-NR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "mee_override": {
+                "llf": {
+                    "enabled": false
+                },
+                "iebpt": {
+                    "enabled": false
+                }
+            },
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.7,
+                "gradv39_alpha_high": 0.2,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.5
+            }
+        },
+        {
+            "name": "MODE_200M_WIDE_200M_NR_dxg_combine_68_2x",
+            "camera_mode": [
+                18
+            ],
+            "sensor_type": [
+                1
+            ],
+            "sensor_mode": [
+                2
+            ],
+            "algo_type": [
+                1
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.9,
+            "zoom_ratio_high": 1.1,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/net_g_200M_2x.minn",
+            "model_key": "yuv2x-DXG1X-NR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "mee_override": {
+                "llf": {
+                    "enabled": false
+                },
+                "iebpt": {
+                    "enabled": false
+                }
+            },
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.7,
+                "gradv39_alpha_high": 0.2,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.5
+            }
+        },
+        {
+            "name": "MODE_200M_WIDE_200M_NR_default_69",
+            "camera_mode": [
+                18
+            ],
+            "sensor_type": [
+                1
+            ],
+            "sensor_mode": [
+                -999
+            ],
+            "algo_type": [
+                1
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.9,
+            "zoom_ratio_high": 1.1,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/net_g_200M_2x.minn",
+            "model_key": "yuv2x-quad1X-NR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "mee_override": {
+                "llf": {
+                    "enabled": false
+                },
+                "iebpt": {
+                    "enabled": false
+                }
+            },
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.7,
+                "gradv39_alpha_high": 0.2,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.5
+            }
+        },
+        {
+            "name": "MODE_200M_WIDE_200M_NR_dxg_combine_68_4x",
+            "camera_mode": [
+                18
+            ],
+            "sensor_type": [
+                1
+            ],
+            "sensor_mode": [
+                2
+            ],
+            "algo_type": [
+                1
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.9,
+            "zoom_ratio_high": 1.1,
+            "resolution_pixels_low": 60000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/yuv4x_dxg1x_nr.minn",
+            "model_key": "yuv4x-DXG1X-NR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 4,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "mee_override": {
+                "llf": {
+                    "enabled": false
+                },
+                "iebpt": {
+                    "enabled": false
+                }
+            },
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.7,
+                "gradv39_alpha_high": 0.2,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.5
+            }
+        },
+        {
+            "name": "MODE_200M_WIDE_200M_HDSR_quad_70",
+            "camera_mode": [
+                18
+            ],
+            "sensor_type": [
+                1
+            ],
+            "sensor_mode": [
+                15,
+                4
+            ],
+            "algo_type": [
+                8
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.9,
+            "zoom_ratio_high": 1.1,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/net_g_200M_2x.minn",
+            "model_key": "yuv2x-quad1X-HDR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.7,
+                "gradv39_alpha_high": 1.0,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 1.0,
+                "gradv39_beta_erode": 1.0,
+                "gradv39_thres": 0.5
+            }
+        },
+        {
+            "name": "MODE_200M_WIDE_200M_HDR_dxg_combine_71_2x",
+            "camera_mode": [
+                18
+            ],
+            "sensor_type": [
+                1
+            ],
+            "sensor_mode": [
+                2
+            ],
+            "algo_type": [
+                3
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.9,
+            "zoom_ratio_high": 1.1,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/net_g_200M_2x.minn",
+            "model_key": "yuv2x-DXG1X-HDR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.7,
+                "gradv39_alpha_high": 0.2,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.5
+            }
+        },
+        {
+            "name": "MODE_200M_WIDE_200M_HDR_default_72",
+            "camera_mode": [
+                18
+            ],
+            "sensor_type": [
+                1
+            ],
+            "sensor_mode": [
+                -999
+            ],
+            "algo_type": [
+                3
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.9,
+            "zoom_ratio_high": 1.1,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/net_g_200M_2x.minn",
+            "model_key": "yuv2x-quad1X-HDR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.7,
+                "gradv39_alpha_high": 0.2,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.5
+            }
+        },
+        {
+            "name": "MODE_200M_WIDE_200M_HDR_dxg_combine_71_4x",
+            "camera_mode": [
+                18
+            ],
+            "sensor_type": [
+                1
+            ],
+            "sensor_mode": [
+                2
+            ],
+            "algo_type": [
+                3
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.9,
+            "zoom_ratio_high": 1.1,
+            "resolution_pixels_low": 60000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/yuv4x_dxg1x_hdr.minn",
+            "model_key": "yuv4x-DXG1X-HDR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 4,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.7,
+                "gradv39_alpha_high": 0.2,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.5
+            }
+        },
+        {
+            "name": "MODE_200M_WIDE_200M_ELL_quad_76",
+            "camera_mode": [
+                18
+            ],
+            "sensor_type": [
+                1
+            ],
+            "sensor_mode": [
+                15,
+                4
+            ],
+            "algo_type": [
+                9
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.9,
+            "zoom_ratio_high": 1.1,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/net_g_200M_2x.minn",
+            "model_key": "yuv2x-quad1X-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.7,
+                "gradv39_alpha_high": 0.2,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.5
+            }
+        },
+        {
+            "name": "MODE_200M_WIDE_200M_ELL_dxg_combine_77_2x",
+            "camera_mode": [
+                18
+            ],
+            "sensor_type": [
+                1
+            ],
+            "sensor_mode": [
+                2
+            ],
+            "algo_type": [
+                9
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.9,
+            "zoom_ratio_high": 1.1,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/net_g_200M_2x.minn",
+            "model_key": "yuv2x-DXG1X-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.7,
+                "gradv39_alpha_high": 0.2,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.5
+            }
+        },
+        {
+            "name": "MODE_200M_WIDE_200M_ELL_default_78",
+            "camera_mode": [
+                18
+            ],
+            "sensor_type": [
+                1
+            ],
+            "sensor_mode": [
+                -999
+            ],
+            "algo_type": [
+                9
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.9,
+            "zoom_ratio_high": 1.1,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/net_g_200M_2x.minn",
+            "model_key": "yuv2x-quad1X-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.7,
+                "gradv39_alpha_high": 0.2,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.5
+            }
+        },
+        {
+            "name": "MODE_200M_WIDE_200M_ELL_dxg_combine_77_4x",
+            "camera_mode": [
+                18
+            ],
+            "sensor_type": [
+                1
+            ],
+            "sensor_mode": [
+                2
+            ],
+            "algo_type": [
+                9
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 0.9,
+            "zoom_ratio_high": 1.1,
+            "resolution_pixels_low": 60000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/yuv4x_dxg1x_se.minn",
+            "model_key": "yuv4x-DXG1X-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 4,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.7,
+                "gradv39_alpha_high": 0.2,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.5
+            }
+        },
+        {
+            "name": "MODE_200M_TELE_200M_SR_quad_79",
+            "camera_mode": [
+                18
+            ],
+            "sensor_type": [
+                3,
+                4
+            ],
+            "sensor_mode": [
+                15,
+                4
+            ],
+            "algo_type": [
+                7
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 3.0,
+            "zoom_ratio_high": 3.5,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/net_g_200M_2x.minn",
+            "model_key": "yuv2x-quad3.2X-SR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "mee_override": {
+                "llf": {
+                    "enabled": false
+                },
+                "iebpt": {
+                    "enabled": false
+                }
+            },
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.5,
+                "gradv39_alpha_high": 0.2,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.5
+            }
+        },
+        {
+            "name": "MODE_200M_TELE_200M_SR_default_81",
+            "camera_mode": [
+                18
+            ],
+            "sensor_type": [
+                3,
+                4
+            ],
+            "sensor_mode": [
+                -999
+            ],
+            "algo_type": [
+                7
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 3.0,
+            "zoom_ratio_high": 3.5,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/net_g_200M_2x.minn",
+            "model_key": "yuv2x-quad3.2X-SR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "mee_override": {
+                "llf": {
+                    "enabled": false
+                },
+                "iebpt": {
+                    "enabled": false
+                }
+            },
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.5,
+                "gradv39_alpha_high": 0.2,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.5
+            }
+        },
+        {
+            "name": "MODE_200M_TELE_200M_SR_binning_80_4x",
+            "camera_mode": [
+                18
+            ],
+            "sensor_type": [
+                3
+            ],
+            "sensor_mode": [
+                0
+            ],
+            "algo_type": [
+                7
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 3.0,
+            "zoom_ratio_high": 3.5,
+            "resolution_pixels_low": 60000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/yuv4x_binning3.2x_sr.minn",
+            "model_key": "yuv4x-binning3.2X-SR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 4,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "mee_override": {
+                "llf": {
+                    "enabled": false
+                },
+                "iebpt": {
+                    "enabled": false
+                }
+            },
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.5,
+                "gradv39_alpha_high": 0.2,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.5
+            }
+        },
+        {
+            "name": "MODE_200M_TELE_200M_NR_binning_80",
+            "camera_mode": [
+                18
+            ],
+            "sensor_type": [
+                3
+            ],
+            "sensor_mode": [
+                0
+            ],
+            "algo_type": [
+                1
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 3.0,
+            "zoom_ratio_high": 3.5,
+            "resolution_pixels_low": 60000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/yuv4x_binning3.2x_sr.minn",
+            "model_key": "yuv4x-binning3.2X-SR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 4,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "mee_override": {
+                "llf": {
+                    "enabled": false
+                },
+                "iebpt": {
+                    "enabled": false
+                }
+            },
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.5,
+                "gradv39_alpha_high": 0.2,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.5
+            }
+        },
+        {
+            "name": "MODE_200M_TELE_200M_HDSR_quad_82",
+            "camera_mode": [
+                18
+            ],
+            "sensor_type": [
+                3,
+                4
+            ],
+            "sensor_mode": [
+                15,
+                4
+            ],
+            "algo_type": [
+                3,
+                8
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 3.0,
+            "zoom_ratio_high": 3.5,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/net_g_200M_2x.minn",
+            "model_key": "yuv2x-quad3.2X-HDSR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.5,
+                "gradv39_alpha_high": 0.2,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.5
+            }
+        },
+        {
+            "name": "MODE_200M_TELE_200M_HDR_binning_83_2x",
+            "camera_mode": [
+                18
+            ],
+            "sensor_type": [
+                3,
+                4
+            ],
+            "sensor_mode": [
+                0
+            ],
+            "algo_type": [
+                3,
+                8
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 3.0,
+            "zoom_ratio_high": 3.5,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/net_g_200M_2x.minn",
+            "model_key": "yuv2x-binning3.2X-HDSR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.5,
+                "gradv39_alpha_high": 0.2,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.5
+            }
+        },
+        {
+            "name": "MODE_200M_TELE_200M_HDSR_default_84",
+            "camera_mode": [
+                18
+            ],
+            "sensor_type": [
+                3,
+                4
+            ],
+            "sensor_mode": [
+                -999
+            ],
+            "algo_type": [
+                3,
+                8
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 3.0,
+            "zoom_ratio_high": 3.5,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/net_g_200M_2x.minn",
+            "model_key": "yuv2x-quad3.2X-HDSR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.5,
+                "gradv39_alpha_high": 0.2,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.5
+            }
+        },
+        {
+            "name": "MODE_200M_TELE_200M_HDSR_binning_83_4x",
+            "camera_mode": [
+                18
+            ],
+            "sensor_type": [
+                3
+            ],
+            "sensor_mode": [
+                0
+            ],
+            "algo_type": [
+                3,
+                8
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 3.0,
+            "zoom_ratio_high": 3.5,
+            "resolution_pixels_low": 60000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/yuv4x_binning3.2x_hdsr.minn",
+            "model_key": "yuv4x-binning3.2X-HDSR",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 4,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.5,
+                "gradv39_alpha_high": 0.2,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.5
+            }
+        },
+        {
+            "name": "MODE_200M_TELE_200M_SE_quad_85",
+            "camera_mode": [
+                18
+            ],
+            "sensor_type": [
+                3,
+                4
+            ],
+            "sensor_mode": [
+                15,
+                4
+            ],
+            "algo_type": [
+                5
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 3.0,
+            "zoom_ratio_high": 3.5,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/net_g_200M_2x.minn",
+            "model_key": "yuv2x-quad3.2X-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.5,
+                "gradv39_alpha_high": 0.2,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.5
+            }
+        },
+        {
+            "name": "MODE_200M_TELE_200M_SE_binning_86_2x",
+            "camera_mode": [
+                18
+            ],
+            "sensor_type": [
+                3,
+                4
+            ],
+            "sensor_mode": [
+                0
+            ],
+            "algo_type": [
+                5
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 3.0,
+            "zoom_ratio_high": 3.5,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/net_g_200M_2x.minn",
+            "model_key": "yuv2x-binning3.2X-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.5,
+                "gradv39_alpha_high": 0.2,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.5
+            }
+        },
+        {
+            "name": "MODE_200M_TELE_200M_SE_default_87",
+            "camera_mode": [
+                18
+            ],
+            "sensor_type": [
+                3,
+                4
+            ],
+            "sensor_mode": [
+                -999
+            ],
+            "algo_type": [
+                5
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 3.0,
+            "zoom_ratio_high": 3.5,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/net_g_200M_2x.minn",
+            "model_key": "yuv2x-quad3.2X-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.5,
+                "gradv39_alpha_high": 0.2,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.5
+            }
+        },
+        {
+            "name": "MODE_200M_TELE_200M_SE_binning_86_4x",
+            "camera_mode": [
+                18
+            ],
+            "sensor_type": [
+                3
+            ],
+            "sensor_mode": [
+                0
+            ],
+            "algo_type": [
+                5
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 3.0,
+            "zoom_ratio_high": 3.5,
+            "resolution_pixels_low": 60000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/yuv4x_binning3.2x_se.minn",
+            "model_key": "yuv4x-binning3.2X-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 4,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.5,
+                "gradv39_alpha_high": 0.2,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.5
+            }
+        },
+        {
+            "name": "MODE_200M_TELE_200M_ELL_quad_88",
+            "camera_mode": [
+                18
+            ],
+            "sensor_type": [
+                3,
+                4
+            ],
+            "sensor_mode": [
+                15,
+                4
+            ],
+            "algo_type": [
+                9
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 3.0,
+            "zoom_ratio_high": 3.5,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/net_g_200M_2x.minn",
+            "model_key": "yuv2x-quad3.2X-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.5,
+                "gradv39_alpha_high": 0.2,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.5
+            }
+        },
+        {
+            "name": "MODE_200M_TELE_200M_ELL_binning_89_2x",
+            "camera_mode": [
+                18
+            ],
+            "sensor_type": [
+                3,
+                4
+            ],
+            "sensor_mode": [
+                0
+            ],
+            "algo_type": [
+                9
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 3.0,
+            "zoom_ratio_high": 3.5,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/net_g_200M_2x.minn",
+            "model_key": "yuv2x-binning3.2X-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.5,
+                "gradv39_alpha_high": 0.2,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.5
+            }
+        },
+        {
+            "name": "MODE_200M_TELE_200M_ELL_default_90",
+            "camera_mode": [
+                18
+            ],
+            "sensor_type": [
+                3,
+                4
+            ],
+            "sensor_mode": [
+                -999
+            ],
+            "algo_type": [
+                9
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 3.0,
+            "zoom_ratio_high": 3.5,
+            "resolution_pixels_low": 30000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/net_g_200M_2x.minn",
+            "model_key": "yuv2x-quad3.2X-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 2,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.5,
+                "gradv39_alpha_high": 0.2,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.5
+            }
+        },
+        {
+            "name": "MODE_200M_TELE_200M_ELL_binning_89_4x",
+            "camera_mode": [
+                3
+            ],
+            "sensor_type": [
+                3
+            ],
+            "sensor_mode": [
+                0
+            ],
+            "algo_type": [
+                9
+            ],
+            "concert_flag": [
+                -999
+            ],
+            "zoom_ratio_low": 3.0,
+            "zoom_ratio_high": 3.5,
+            "resolution_pixels_low": 60000000,
+            "resolution_pixels_high": 9999999999,
+            "model_path": "/odm/etc/camera/yuv4x_binning3.2x_se.minn",
+            "model_key": "yuv4x-binning3.2X-SE",
+            "edge_blend_weight": 0.0,
+            "requires_downsampling": false,
+            "sr_scale": 4,
+            "model_output_is_delta": false,
+            "patch_size": 528,
+            "overlap": 16,
+            "semantic_override": {
+                "enabled": true,
+                "min_grad_weight": 0.5,
+                "gradv39_alpha_high": 0.2,
+                "gradv39_alpha_low": 1.0,
+                "gradv39_beta_dilate": 0.1,
+                "gradv39_beta_erode": 0.1,
+                "gradv39_thres": 0.5
+            }
+        }
+    ]
+}
